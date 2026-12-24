@@ -1,0 +1,14 @@
+## ESP-IDF 6.x moved the USB host stack out of the core framework into
+## a downloadable component on the ESP Component Registry. Declaring it
+## here makes the build fetch it automatically.
+## Version pinned to ==1.7.0 (the version the resolver picked for the
+## first relay build): with a "*" spec the component manager re-solved
+## on every CMake configure and the build looped without compiling.
+## Stage 2: the IP101 Ethernet PHY driver is likewise a registry
+## component in 6.1.1 (it is NOT in the core esp_eth component any
+## more - esp_eth_phy.h there declares only esp_eth_phy_new_generic).
+## espressif/ip101 verified on the registry 2026-12-22: v1.1.0,
+## header esp_eth_phy_ip101.h, constructor esp_eth_phy_new_ip101.
+dependencies:
+  espressif/usb: "==1.7.0"
+  espressif/ip101: "==1.1.0"

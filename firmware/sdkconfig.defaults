@@ -1,0 +1,17 @@
+# USB host: allow devices behind an external hub (the DEV-KIT's four
+# Type-A ports 2-4 sit behind a CH334F hub chip; without this, anything
+# plugged into those ports is invisible to the host library).
+CONFIG_USB_HOST_HUBS_SUPPORTED=y
+CONFIG_USB_HOST_HUB_MULTI_LEVEL=y
+# Roomier control transfers for descriptor reads.
+CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024
+# The DEV-KIT module (ESP32P4NRW32) carries 16 MB flash; the generic
+# board definition assumes 4 MB and warns about it.
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Chip revision: this board's P4 is ECO2 silicon (boot ROM prints
+# esp32p4-eco2-20240710), which is the pre-v3 revision family.
+# ESP-IDF defaults to rev >= 3.x; code built that way dies instantly
+# on ECO2 with "Guru Meditation Error: Illegal instruction" at the
+# entry point and crash-loops. Target the <3.0 family, floor rev 1.0.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_100=y
