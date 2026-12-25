@@ -1,10 +1,20 @@
 # PTZ Deck Touch
 
 An open-source hardware controller for PTZ cameras, built around the
-Waveshare ESP32-P4-WIFI6-POE-ETH board. It is the hardware companion to
-[PTZ Deck Lite](https://github.com/VaughnCraddock/PTZ-Deck-Lite), the
-Windows app: the Lite app runs on the PC, the Touch is the physical
-controller with a macro deck, a joystick, and a small status screen.
+Waveshare ESP32-P4-WIFI6-POE-ETH board. The Touch is the controller:
+a standalone desk unit that holds the camera settings itself and
+drives network PTZ cameras directly, sends commands to a video
+switcher, and sends macro commands to a computer - it is built to
+take the place of PC camera-control software at the operator's
+desk, not to assist it.
+
+[PTZ Deck Lite](https://github.com/VaughnCraddock/PTZ-Deck-Lite),
+the Windows app, is the family's PC software. In a Touch setup its
+job is the relay: a camera that can only attach to a computer (a
+USB or serial PTZ camera) stays plugged into that PC, and the
+Touch sends its commands for that camera through Lite. For a
+network camera the Touch talks to the camera itself and Lite is
+not in the path.
 
 Status: the case design is at V3.5 and parts for the first
 prototype were ordered in December 2026. The firmware now
@@ -82,19 +92,41 @@ together as one unit:
   with its complete status display and command set, one
   menu step away when something needs diagnosing.
 
+### Where it is headed
+
+The Touch is being built to be the whole controller, in
+one box:
+
+- Camera control: the Touch holds each camera's connection
+  settings itself and drives network PTZ cameras directly.
+- Switcher control: commands to an ATEM or similar video
+  switcher - cut, transition, select an input - from the
+  same keys and knobs.
+- Computer macros: commands to a PC - open an app, move a
+  window, play or pause media - for the software side of a
+  production desk.
+
+The current firmware works through the link to PTZ Deck
+Lite described below; direct camera, switcher, and macro
+control are the next major step on its roadmap.
+
 ### How it works with PTZ Deck Lite
 
-The Touch links to PTZ Deck Lite on a PC over the network
-and streams its control events to it. Lite is the relay to
-the cameras: it turns the Touch's controls into camera
-commands for network PTZ cameras and for cameras attached
-to the PC. Lite's command log is the test surface - every
-command the Touch generates is written down there, so the
-whole chain can be proven with no camera attached.
-Controls that have an assignment send action-level events
-("preset 1", "boom up") instead of raw control events;
-teaching Lite that action stream is the documented next
-step, planned for Lite 3.8.
+Lite is the relay for the cameras the Touch cannot reach
+on its own. A USB or serial PTZ camera has to plug into a
+computer; when it does, the Touch sends that camera's
+commands to Lite over the network and Lite passes them to
+the camera. Lite is also the Touch's endpoint on the PC
+for macro commands. A network camera needs no relay: the
+Touch speaks to it directly. Having both installed is
+fine - each camera has one controller: the Touch, or the
+Touch through Lite.
+
+Today's link already carries the Touch's control events to
+Lite over the network, and Lite's command log is the test
+surface - every command in the chain is written down
+there, so the whole path can be proven with no camera
+attached.
 
 ### How it works with PTZ Deck Interrogator
 
@@ -107,8 +139,10 @@ added to PTZ Deck Lite and to the Touch.
 
 ## The family
 
-- PTZ Deck Lite - the Windows PC app.
 - PTZ Deck Touch - this project, the hardware controller.
+- PTZ Deck Lite - the Windows PC app: a controller in its
+  own right for PC-only setups, and the Touch's relay for
+  cameras attached to a PC.
 - PTZ Deck Interrogator - the deck profiling tool.
 - Stage Box - a two-input video switching appliance (spec above).
 
